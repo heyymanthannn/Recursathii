@@ -386,18 +386,20 @@ footer a:hover{color:var(--ink)}
 
 <div class="cbar glass" id="cbar"><span>This site uses a few cookies to keep things working. No trackers, nothing shared.</span><button class="btn btn-ghost btn-sm" id="cbar-ok">Got it</button></div>
 
-<script>document.documentElement.classList.add('js')</script>
 
 
 <script>
 (function(){
+try{
   var list=[].slice.call(document.querySelectorAll('.shead,.fcard,.ritem,.step,.wcard,.adata,.pcardwrap,.faq details,.radarpanel,.apanel,.ctapanel,.chips,.moneynote'));
   var charts=[].slice.call(document.querySelectorAll('.mkchart,.achart'));
   charts.forEach(function(c){[].slice.call(c.querySelectorAll('i')).forEach(function(b,i){b.style.transitionDelay=(i*90)+'ms'})});
-  if(!('IntersectionObserver' in window)){list.forEach(function(t){t.classList.add('in')});charts.forEach(function(c){c.classList.add('in')});return}
+  if(!('IntersectionObserver' in window)){return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   list.forEach(function(t){t.classList.add('reveal');io.observe(t)});
   charts.forEach(function(c){io.observe(c)});
+  document.documentElement.classList.add('js');
+}catch(e){}
 })();
 </script>
 <script>
